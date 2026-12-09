@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 <#
 .SYNOPSIS
-    Columnas nuevas de TABLA LASER y PRESUPUESTOS TABLA LASER (T-10, T-13). Los permisos usan
+    Columnas nuevas de TABLA LASER y PRESUPUESTOS TABLA LASER (copias de prueba creadas el 09/12/2026; T-13). Los permisos usan
     ENCARGADOS TALLER, que ya existe (D-22): este script no la toca.
 
 .DESCRIPTION

@@ -23,7 +23,7 @@ flowchart LR
 
 ## Fase 0 · Preparación
 
-- Copias de prueba con los mismos nombres internos (T-10): trabajos y presupuestos con las columnas nuevas; `ENTRADAS ALMACEN PRUEBA` y `horas PRUEBA` vacías, con las columnas que escribe la app y lookups a las listas reales (PROYECTOS, PROVEEDORES, ARTICULOS ALMACEN, PRECIOS HORAS).
+- Copias de prueba con los mismos nombres internos (creadas el 09/12/2026): trabajos y presupuestos con las columnas nuevas; `ENTRADAS ALMACEN PRUEBA` y `horas PRUEBA` vacías, con las columnas que escribe la app y lookups a las listas reales (PROYECTOS, PROVEEDORES, ARTICULOS ALMACEN, PRECIOS HORAS).
 - Prueba del Patch a `horas` (T-12): es lo único que ninguna app escribe todavía.
 - **Salida:** V-F0 en verde; después, columnas en las listas reales (T-13). Añadir columnas no afecta a la app vieja.
 

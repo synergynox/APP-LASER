@@ -7,7 +7,7 @@ Columnas nuevas, fórmulas del precio y qué lee y escribe cada pantalla. La est
 - Los porcentajes se guardan como fracción (`0.4` = 40 %).
 - Sin columnas calculadas nuevas: la app calcula y guarda el valor. La única calculada es el `Campo11` que ya existe.
 - Los importes se redondean a 2 decimales y los kg a 3 al guardar (D-20).
-- Las columnas las crea `scripts/02-Columnas-Laser.ps1`: primero en una copia de prueba (T-10) y después en las listas reales (T-13).
+- Las columnas las crea `scripts/02-Columnas-Laser.ps1`: primero en las copias de prueba (creadas el 09/12/2026: `TABLA LASER PRUEBA`, `PRESUPUESTOS TABLA LASER PRUEBA`, `ENTRADAS ALMACEN PRUEBA` y `horas PRUEBA`; V-F0-01 a V-F0-03 en verde) y después en las listas reales (T-13).
 
 ## Columnas nuevas en TABLA LASER
 

@@ -1,0 +1,134 @@
+Screens:
+  scrPruebaEscritura:
+    Properties:
+      Fill: =RGBA(244, 244, 244, 1)
+      OnVisible: |-
+        =// Prueba de la fase 0 (T-12, V-F0-04): escribe en las COPIAS de prueba con los mismos lookups que usará la app.
+        // Orígenes de datos: 'horas PRUEBA', 'ENTRADAS ALMACEN PRUEBA', 'PRECIOS HORAS', PROYECTOS. No toca listas reales.
+        Set(varPrOperario, LookUp('PRECIOS HORAS', NOMBRE = "ANGEL M"));
+        Set(varPrJob, LookUp(PROYECTOS, Job_x0020_ = "LASER"));
+        Set(varPrResultado, "Operario: " & If(IsBlank(varPrOperario), "NO ENCONTRADO", varPrOperario.NOMBRE & " (ID " & varPrOperario.ID & ")") &
+            " · Job: " & If(IsBlank(varPrJob), "NO ENCONTRADO", varPrJob.Job_x0020_ & " (ID " & varPrJob.ID & ")"))
+    Children:
+      - lblPrTitulo:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="PRUEBA DE ESCRITURA · FASE 0 (solo copias de prueba)"
+            FontWeight: =FontWeight.Bold
+            Size: =18
+            Color: =RGBA(226, 111, 46, 1)
+            X: =40
+            Y: =30
+            Width: =900
+            Height: =50
+      - btnPrHoras:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="1 · Escribir en horas PRUEBA"
+            X: =40
+            Y: =110
+            Width: =360
+            Height: =50
+            Fill: =RGBA(226, 111, 46, 1)
+            OnSelect: |-
+              =// Fila de horas como la de un trabajo (RN-10): Job LASER, tipo n, descripción = ID del trabajo
+              Set(varPrHoras, IfError(
+                  Patch('horas PRUEBA', Defaults('horas PRUEBA'), {
+                      FECHA: Today(),
+                      HORAS: 1.5,
+                      TIPO_x0020_HORA: "n",
+                      NOMBRE: {Id: varPrOperario.ID, Value: varPrOperario.NOMBRE},
+                      DOSSIER: {Id: varPrJob.ID, Value: varPrJob.Job_x0020_},
+                      DESCRIPCI_x00d3_N: "PRUEBA T-12"
+                  }),
+                  Set(varPrResultado, "ERROR horas: " & FirstError.Message); Blank()
+              ));
+              If(!IsBlank(varPrHoras), Set(varPrResultado, "OK horas: ID " & varPrHoras.ID & " · NOMBRE " & varPrHoras.NOMBRE.Value & " · JOB " & varPrHoras.DOSSIER.Value & " · HORAS " & varPrHoras.HORAS))
+      - btnPrCorte:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="2 · Fila de corte en ENTRADAS ALMACEN PRUEBA"
+            X: =420
+            Y: =110
+            Width: =420
+            Height: =50
+            Fill: =RGBA(226, 111, 46, 1)
+            OnSelect: |-
+              =// Corte (RN-8): artículo LASER (5577), proveedor LASER (836), entrada = salida = 1, margen 0
+              Set(varPrCorte, IfError(
+                  Patch('ENTRADAS ALMACEN PRUEBA', Defaults('ENTRADAS ALMACEN PRUEBA'), {
+                      FECHA: Today(),
+                      CODIGO: {Id: 5577, Value: "LASER"},
+                      PROVEEDOR: {Id: 836, Value: "LASER"},
+                      ALBARAN: "PRUEBA",
+                      CANTIDAD: 1,
+                      CANTIDADSALIDA: 1,
+                      PRECIO: 180.41,
+                      DESCUENTO: 0,
+                      Campo1: 0,
+                      PROYECTO: {Id: varPrJob.ID, Value: varPrJob.Job_x0020_},
+                      TRABAJADOR: {Id: varPrOperario.ID, Value: varPrOperario.NOMBRE},
+                      EXTRADESCRIPCION: "PRUEBA T-12 corte"
+                  }),
+                  Set(varPrResultado, "ERROR corte: " & FirstError.Message); Blank()
+              ));
+              If(!IsBlank(varPrCorte), Set(varPrResultado, "OK corte: ID " & varPrCorte.ID & " · " & varPrCorte.CODIGO.Value & " · " & varPrCorte.PROVEEDOR.Value & " · " & varPrCorte.PRECIO & " €"))
+      - btnPrMaterial:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="3 · Salida de material en ENTRADAS ALMACEN PRUEBA"
+            X: =860
+            Y: =110
+            Width: =460
+            Height: =50
+            Fill: =RGBA(226, 111, 46, 1)
+            OnSelect: |-
+              =// Material (RN-9): artículo 4007 (chapa inox 2 mm pulida), STOCK synergy (626), salida en kg, margen 10 %
+              With({art: LookUp('ARTICULOS ALMACEN', CODIGO = "4007")},
+                  Set(varPrMaterial, IfError(
+                      Patch('ENTRADAS ALMACEN PRUEBA', Defaults('ENTRADAS ALMACEN PRUEBA'), {
+                          FECHA: Today(),
+                          CODIGO: {Id: art.ID, Value: art.CODIGO},
+                          PROVEEDOR: {Id: 626, Value: "STOCK synergy"},
+                          ALBARAN: "PRUEBA",
+                          CANTIDADSALIDA: 11.52,
+                          PRECIO: 6.12,
+                          DESCUENTO: 0,
+                          Campo1: 0.1,
+                          PROYECTO: {Id: varPrJob.ID, Value: varPrJob.Job_x0020_},
+                          TRABAJADOR: {Id: varPrOperario.ID, Value: varPrOperario.NOMBRE},
+                          EXTRADESCRIPCION: "PRUEBA T-12 material"
+                      }),
+                      Set(varPrResultado, "ERROR material: " & FirstError.Message); Blank()
+                  ))
+              );
+              If(!IsBlank(varPrMaterial), Set(varPrResultado, "OK material: ID " & varPrMaterial.ID & " · " & varPrMaterial.CODIGO.Value & " · " & varPrMaterial.CANTIDADSALIDA & " kg · margen " & varPrMaterial.Campo1))
+      - btnPrActualizarHoras:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="4 · Actualizar la fila de horas (2 h)"
+            X: =40
+            Y: =180
+            Width: =360
+            Height: =50
+            Fill: =RGBA(35, 38, 41, 1)
+            OnSelect: |-
+              =// Edición (RN-11): se actualiza la misma fila por su ID, sin crear otra
+              If(IsBlank(varPrHoras), Set(varPrResultado, "Primero el botón 1"),
+                  Set(varPrHoras, IfError(
+                      Patch('horas PRUEBA', LookUp('horas PRUEBA', ID = varPrHoras.ID), {HORAS: 2}),
+                      Set(varPrResultado, "ERROR al actualizar: " & FirstError.Message); Blank()
+                  ));
+                  If(!IsBlank(varPrHoras), Set(varPrResultado, "OK actualizada: ID " & varPrHoras.ID & " · HORAS " & varPrHoras.HORAS & " · filas en horas PRUEBA: " & CountRows('horas PRUEBA')))
+              )
+      - lblPrResultado:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varPrResultado
+            Size: =14
+            Color: =If(StartsWith(varPrResultado, "ERROR"), RGBA(179, 38, 30, 1), RGBA(35, 38, 41, 1))
+            X: =40
+            Y: =260
+            Width: =1280
+            Height: =120
+            VerticalAlign: =VerticalAlign.Top

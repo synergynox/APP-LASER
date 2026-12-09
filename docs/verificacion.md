@@ -11,7 +11,7 @@ Catálogo de pruebas de la App Laser. Si cambia una regla, actualiza sus pruebas
 | V-F0-01 | `01-Esquema-Laser.ps1` en las copias de prueba | S | Están todas las columnas nuevas de [modelo-datos.md](modelo-datos.md), con su tipo y default |
 | V-F0-02 | `02-Columnas-Laser.ps1` sin `-Confirmar` | S | Solo muestra lo que haría; no cambia nada |
 | V-F0-03 | `02-Columnas-Laser.ps1` dos veces seguidas | S | La segunda no crea nada (lo que existe no se toca) |
-| V-F0-04 | Patch a `horas PRUEBA` desde una pantalla de prueba | M | Fila con fecha, horas, tipo, `NOMBRE` y `DOSSIER` correctos (T-12) |
+| V-F0-04 | Botones 1 a 4 de `scrPruebaEscritura` | M | Fila de horas con fecha, horas, tipo, `NOMBRE` y `DOSSIER` correctos; fila de corte y de material con sus lookups; el botón 4 cambia la misma fila (T-12) |
 | V-F0-05 | Un encargado (en `ENCARGADOS TALLER`) y un usuario que no lo es | M | `nfPuedeEditar` da verdadero y falso |
 
 ## Cálculo (V-CAL)

@@ -14,7 +14,7 @@ Lista **única** de tareas pendientes de la App Laser. Los demás documentos exp
 | Bloque | Pendientes |
 |---|---|
 | [A. Decisiones y material](#a-decisiones-y-material-bloquean-el-arranque) | 1 |
-| [Fase 0 · Preparación](#fase-0--preparación) | 3 |
+| [Fase 0 · Preparación](#fase-0--preparación) | 2 |
 | [Fase 1 · Trabajos de corte](#fase-1--trabajos-de-corte) | 4 |
 | [Fase 2 · Adjuntos](#fase-2--adjuntos) | 1 |
 | [Fase 3 · Presupuestos](#fase-3--presupuestos) | 2 |
@@ -36,8 +36,7 @@ Las fases se describen en [plan-lanzamiento.md](plan-lanzamiento.md).
 
 | ID | Tarea | Responsable | Depende de | Estado |
 |---|---|---|---|---|
-| T-10 | Crear las copias de prueba (`TABLA LASER PRUEBA`, `PRESUPUESTOS TABLA LASER PRUEBA`, `horas PRUEBA`, `ENTRADAS ALMACEN PRUEBA` con los lookups) y sus columnas nuevas con `scripts/02-Columnas-Laser.ps1` | Desarrollo | — | ⬜ |
-| T-12 | Probar desde Power Apps el Patch a `horas PRUEBA` (lookups `NOMBRE` y `DOSSIER`; Studio puede pedir el nombre visible `'JOB NUMBER'`) y documentar la fórmula que funcione | Desarrollo | T-10 | ⬜ |
+| T-12 | Probar en Studio la escritura en las copias con [app/pruebas/scrPruebaEscritura.pa.yaml](../app/pruebas/README.md): horas (lookups `NOMBRE` y `DOSSIER`), corte y salida de material en `ENTRADAS ALMACEN PRUEBA` y actualizar la fila de horas. Anotar el resultado (V-F0-04) | Usuario en Studio | — | 🟡 |
 | T-13 | Añadir las columnas nuevas a las listas reales (`02-Columnas-Laser.ps1 -Destino Real -Confirmar`) | Desarrollo | V-F0 | ⬜ |
 
 ## Fase 1 · Trabajos de corte

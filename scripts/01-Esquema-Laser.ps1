@@ -55,7 +55,7 @@ function Get-Esquema([string]$Lista) {
             }
         }
     $filas | Format-Table -AutoSize | Out-String -Width 300 | Out-Host
-    $filas | Export-Csv (Join-Path $Salida "esquema-$($Lista -replace '\s','_').csv") -NoTypeInformation -Encoding utf8
+    $filas | Export-Csv (Join-Path $Salida "esquema-$($Lista -replace '\s','_').csv") -Encoding utf8
 }
 
 foreach ($lista in $listas) { Get-Esquema $lista }
