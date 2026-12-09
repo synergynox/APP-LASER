@@ -29,7 +29,7 @@ Catálogo de pruebas de la App Laser. Si cambia una regla, actualiza sus pruebas
 | V-CAL-09 | CA-5 (Astilleros) | M | Corte 180,41; material 77,55; total 257,96; margen fijo 10 %, no editable |
 | V-CAL-10 | CA-6 (Interno, 40 %) | M | Material 98,70; total 279,11 |
 | V-CAL-11 | CA-12 (margen 60 %) y margen −5 % | M | No deja guardar |
-| V-CAL-12 | Peso propuesto: 200 × 200 × 2 mm, inox, 1 ud | M | 0,640 kg |
+| V-CAL-12 | Peso: 200 × 200 × 2 mm, inox, 1 ud | M | 0,640 kg; la casilla no se puede editar (D-28) |
 | V-CAL-13 | CA-9 (extras) | M | El total suma los extras |
 | V-CAL-14 | Material + grosor con varios artículos (INOX 2 mm) | M | Galería para elegir; con INOX PULIDO salen primero los «PULIDA» |
 | V-CAL-15 | Material + grosor con un solo artículo | M | Se elige solo |

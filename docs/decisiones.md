@@ -31,7 +31,10 @@ Decisiones tomadas en el diseño de la App Laser. Las preguntas abiertas están 
 | D-23 | 2026-12-09 | El operario por defecto es **`ANGEL M`** (`NOMBRE` de PRECIOS HORAS) | Confirmado por negocio |
 | D-24 | 2026-12-09 | Se validan las equivalencias de material de [modelo-datos.md](modelo-datos.md#equivalencias-de-material-nfmaterialeslaser): `ALUMINIO 6083` es aluminio 6082 y BRONCE no tiene chapa en chaperos (solo con Material Synergy = NO) | Validado por negocio |
 | D-25 | 2026-12-09 | Si el artículo no tiene `UltimoPrecio`, la app pide el €/kg a mano, con aviso, y no deja guardar sin él | Validado por negocio; 63 de los 149 chaperos no tienen precio |
-| D-26 | 2026-12-09 | Logo principal: el PNG original con fondo transparente que aportó negocio (`logo-lcm.png`). Vale para el PDF (fondo blanco) y para la cabecera de la app (navy). Sustituye a los logos de texto recortados del manual | Logo original en alta resolución; falta el icono (T-05) |
+| D-26 | 2026-12-09 | Logo principal: el PNG original con fondo transparente que aportó negocio (`logo-lcm.png`). Vale para el PDF (fondo blanco) y para la cabecera de la app (navy). Sustituye a los logos de texto recortados del manual | Logo original en alta resolución |
+| D-27 | 2026-12-09 | La app vieja la usa solo el operario. Empezará a usar la nueva en la **prueba final** (piloto) y entonces se da de baja la antigua: desde ese día solo escribe la nueva | Decidido por negocio; evita que las dos apps escriban a la vez |
+| D-28 | 2026-12-09 | El **peso no se puede cambiar**: la app lo calcula con largo, ancho, grosor, peso específico y unidades, y la casilla es de solo lectura | Decidido por negocio |
+| D-29 | 2026-12-09 | Logo con símbolo (`logo-lcm-completo.png`) e icono (`icono-lcm.png`) de los PNG originales con fondo transparente que aportó negocio. Sustituyen a los recortes del manual sobre fondo oscuro | Originales en alta resolución |
 
 ## Puntos abiertos
 

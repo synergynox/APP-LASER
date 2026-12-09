@@ -59,7 +59,7 @@ flowchart LR
 | Riesgo | Efecto | Medida |
 |---|---|---|
 | El Patch a `horas` no funciona con los lookups | No se registran las horas | Se prueba en la fase 0 (T-12) antes de construir nada |
-| Las dos apps escriben a la vez durante el piloto | Movimientos duplicados | Fecha de corte clara: desde el piloto, solo la app nueva (T-06) |
+| Las dos apps escriben a la vez durante el piloto | Movimientos duplicados | El operario empieza con la nueva en el piloto y la vieja se da de baja ese día (D-27) |
 | Un guardado se corta a medias | Trabajo sin alguno de sus movimientos | Guardado idempotente: volver a guardar completa lo que falta ([modelo-datos.md](modelo-datos.md#guardar-un-trabajo-scrtrabajo)) |
 | Artículos de chaperos mal clasificados o sin precio | No se encuentra el artículo o el material sale a 0 € | Aviso en la app; sin precio, el operario escribe el €/kg (D-25) |
 | Las tarifas cambian | Trabajos antiguos alterados | La tarifa aplicada se guarda en cada trabajo (RN-1) |

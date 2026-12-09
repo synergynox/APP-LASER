@@ -29,12 +29,12 @@ flowchart TD
 
 1. El operario elige el tipo de cliente. Para INTERNO busca el Job entre los `ABIERTO` (por número o QW). Para ASTILLEROS y EXTERNO el Job es `LASER` y no se pide.
 2. Elige material y grosor. La app muestra la tarifa y, si usa la de un grosor superior, el aviso.
-3. Si el material es de Synergy, la app filtra los chaperos y propone el artículo (o lo elige el operario). Con largo, ancho y unidades propone el peso. Muestra el stock: si queda negativo, avisa pero deja guardar (como la app de stock).
+3. Si el material es de Synergy, la app filtra los chaperos y propone el artículo (o lo elige el operario). Con largo, ancho y unidades calcula el peso, que no se puede cambiar (D-28). Muestra el stock: si queda negativo, avisa pero deja guardar (como la app de stock).
 4. Introduce la longitud de corte (la da el programa de la máquina), el tiempo, el operario (por defecto ANGEL M) y los extras.
 5. El panel de precio muestra en vivo: corte bruto, descuento, mínimo, recargo, importe del corte, material, extras y total.
 6. **Guardar** escribe el trabajo y sus tres movimientos (ver [Guardar un trabajo](modelo-datos.md#guardar-un-trabajo-scrtrabajo)). Después se habilita el **adjunto** del PDF de la máquina (D-16), que se guarda al instante en el trabajo.
 
-**Avisos que dejan guardar:** grosor sin fila exacta, stock que quedará negativo, peso corregido a mano, corte < 80 € (se cobra el mínimo).
+**Avisos que dejan guardar:** grosor sin fila exacta, stock que quedará negativo, corte < 80 € (se cobra el mínimo).
 **Errores que no dejan guardar:** sin tarifa (más de 25 mm), Material Synergy = SI sin artículo, margen fuera de 0–50 %, Job vacío en INTERNO, longitud o tiempo vacíos, Material Synergy = SI sin €/kg (D-25), usuario que no es encargado.
 
 ## 2. Corregir o borrar un trabajo (CU-4)

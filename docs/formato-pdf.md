@@ -125,9 +125,9 @@ Del manual de marca *LCM Brand Identity*, junio de 2026.
 
 | Archivo | Fondo | Uso |
 |---|---|---|
-| [logo-lcm.png](../archivos/imagenes/logo-lcm.png) | **Transparente** (original, 2794 × 1832) | **PDF** (base64 en `nfLogoPDF`, reducido a unos 600 px de ancho) y cabecera de la app (D-26) |
-| [logo-lcm-oscuro.png](../archivos/imagenes/logo-lcm-oscuro.png) | Navy (recortado del manual) | Alternativa para la cabecera: icono + texto |
-| [icono-lcm.png](../archivos/imagenes/icono-lcm.png) | Navy (recortado del manual; pedir el original, T-05) | Icono de la app |
+| [logo-lcm.png](../archivos/imagenes/logo-lcm.png) | **Transparente** (original, 2794 × 1832) | **PDF** (base64 en `nfLogoPDF`, reducido a unos 600 px de ancho) o cuando solo cabe el texto (D-26) |
+| [logo-lcm-completo.png](../archivos/imagenes/logo-lcm-completo.png) | **Transparente** (original, 1380 × 548) | Logo con símbolo: cabecera de la app (D-29) |
+| [icono-lcm.png](../archivos/imagenes/icono-lcm.png) | **Transparente** (original, 544 × 538) | Icono de la app (D-29) |
 | [monograma-lcm.png](../archivos/imagenes/monograma-lcm.png) | Navy redondeado sobre blanco | Alternativa para el icono (LCM) |
 
 ## Datos de la empresa en el PDF

@@ -104,7 +104,7 @@ ImporteCorte   = Round(Max(CorteNeto, 80) + RecargoHoras, 2)     → Campo10
 **Material** (RN-3), solo si `field_10` = `SI`:
 
 ```text
-PesoPropuesto   = Round(Largo × Ancho × e × PesoEspecifico / 1000000 × Unidades, 3)   → field_13 (editable, T-08)
+Peso            = Round(Largo × Ancho × e × PesoEspecifico / 1000000 × Unidades, 3)   → field_13 (solo lectura, D-28)
 PrecioMaterial  = Coalesce(articulo.UltimoPrecio, €/kg escrito por el operario)        (D-25: sin precio, no guarda)
 ImporteMaterial = Round(Peso × PrecioMaterial × (1 + Margen), 2)                       → Campo1
 ```

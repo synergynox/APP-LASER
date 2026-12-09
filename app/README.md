@@ -15,7 +15,7 @@ Código de la app de lienzo **App Laser**. Formato tableta (pantalla ancha), par
 1. **App nueva:** Crear > Aplicación de lienzo en blanco, formato **Tableta**. Nombre: `App Laser`. Icono: [icono-lcm.png](../archivos/imagenes/icono-lcm.png).
 2. **Datos:** SharePoint > sitio CONTROLTRABAJOSTALLER > `TABLA LASER`, `PRESUPUESTOS TABLA LASER`, `TABLA PRECIOS CORTE LASER`, `ENTRADAS ALMACEN`, `horas`, `ARTICULOS ALMACEN`, `MATERIALES`, `PROYECTOS`, `PROVEEDORES`, `PRECIOS HORAS` y `ENCARGADOS TALLER`. Durante las fases 1 a 4, las copias `… PRUEBA` en lugar de las reales.
    **Flujos** (fase 4): panel Power Automate > Agregar flujo > `LaserPDF` ([pdf/flujo-LaserPDF.md](../pdf/flujo-LaserPDF.md)).
-3. **Medios:** sube [logo-lcm.png](../archivos/imagenes/logo-lcm.png) (fondo transparente) para la cabecera.
+3. **Medios:** sube [logo-lcm-completo.png](../archivos/imagenes/logo-lcm-completo.png) (símbolo y texto, fondo transparente) para la cabecera.
 4. **Configuración > General > Límite de filas de datos:** `2000`.
 5. **Fórmulas:** App > propiedad **Formulas**: pega `App.Formulas.es.fx` (Studio en español) o `App.Formulas.fx` (en inglés).
 6. **Pantallas:** copia cada `.pa.yaml` y pégalo en la vista de árbol (clic derecho > **Pegar**). Pega todas antes de revisar errores, porque se llaman entre sí.

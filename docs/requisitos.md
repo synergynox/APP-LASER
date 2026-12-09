@@ -47,7 +47,7 @@ Los encargados son los de la lista `ENCARGADOS TALLER`, la misma de App Taller (
 - Cliente o barco (texto; para EXTERNO es el nombre del cliente).
 - Nombre del pedido, responsable, operación, descripción y calidad de corte (por defecto `BUENO`).
 - Material (INOX, INOX PULIDO, ALUMINIO 5083, ALUMINIO 6083, HIERRO, ACERO NAVAL, BRONCE, DUPLEX, LATON) y grosor (mm).
-- Material Synergy (SI/NO). Si es SI: artículo de chaperos, largo, ancho y unidades. La app propone el peso.
+- Material Synergy (SI/NO). Si es SI: artículo de chaperos, largo, ancho y unidades. La app calcula el peso (no se puede cambiar).
 - Margen del material (solo INTERNO y EXTERNO).
 - Longitud de corte (mm), del programa de la máquina.
 - Operario (por defecto ANGEL M, D-23), tiempo (horas, admite decimales: 1,5 = 1 h 30 min), tipo de hora (por defecto `n`) y fecha.
@@ -69,7 +69,7 @@ Los encargados son los de la lista `ENCARGADOS TALLER`, la misma de App Taller (
   4. Recargo: `10 € × RoundUp((Tiempo − 1) / 0,5)` si `Tiempo > 1 h`; si no, 0.
   5. `ImporteCorte = paso 3 + recargo`.
 - **RN-3. Importe del material** (solo si Material Synergy = SI):
-  - `Peso = Largo × Ancho × Grosor × PesoEspecífico / 1.000.000 × Unidades` (mm y g/cm³ → kg). La app lo propone y el operario puede corregirlo (T-08).
+  - `Peso = Largo × Ancho × Grosor × PesoEspecífico / 1.000.000 × Unidades` (mm y g/cm³ → kg). Lo calcula la app y no se puede cambiar (D-28).
   - `ImporteMaterial = Peso × UltimoPrecio × (1 + Margen)`. `UltimoPrecio` es el último precio de compra del artículo en `ARTICULOS ALMACEN` (D-9). Si está vacío, el operario escribe el €/kg; la app avisa y no deja guardar sin él (D-25).
   - Margen: ASTILLEROS 10 % fijo; INTERNO y EXTERNO 40 % por defecto, editable de 0 % a 50 %.
 - **RN-4. Artículo.** El material sale de un artículo de **chaperos** (`Campo1` = `chaperos`). La app filtra por el material de stock equivalente y por grosor (`Medida1`); si hay más de uno, el operario elige (se ve stock y último precio); si hay uno, se elige solo; si no hay ninguno, avisa y no deja guardar con Material Synergy = SI (D-8). Las equivalencias entre el material de la láser y el de stock están validadas (D-24); BRONCE no tiene chapa en stock.

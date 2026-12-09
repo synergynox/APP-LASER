@@ -13,7 +13,7 @@ Lista **única** de tareas pendientes de la App Laser. Los demás documentos exp
 
 | Bloque | Pendientes |
 |---|---|
-| [A. Decisiones y material](#a-decisiones-y-material-bloquean-el-arranque) | 4 |
+| [A. Decisiones y material](#a-decisiones-y-material-bloquean-el-arranque) | 1 |
 | [Fase 0 · Preparación](#fase-0--preparación) | 3 |
 | [Fase 1 · Trabajos de corte](#fase-1--trabajos-de-corte) | 4 |
 | [Fase 2 · Adjuntos](#fase-2--adjuntos) | 1 |
@@ -31,9 +31,6 @@ Las fases se describen en [plan-lanzamiento.md](plan-lanzamiento.md).
 | ID | Tarea | Responsable | Depende de | Estado |
 |---|---|---|---|---|
 | T-04 | Validar los textos ES/EN de las condiciones del PDF ([formato-pdf.md](formato-pdf.md#condiciones-las-del-pdf-viejo-t-04)) | Negocio | — | ⬜ |
-| T-05 | Pedir el **icono** de LCM (el símbolo) en PNG con fondo transparente; el del repo está recortado del manual, sobre fondo navy. El logo principal ya está (D-26) | Negocio | — | ⬜ |
-| T-06 | Decidir quién usa hoy la app vieja, desde cuándo se deja de usar y si se borra o se archiva | Negocio | — | ⬜ |
-| T-08 | Confirmar que el operario puede corregir a mano el peso propuesto (por aprovechamiento de chapa) y si hay que guardar el motivo | Negocio | — | ⬜ |
 
 ## Fase 0 · Preparación
 
@@ -71,7 +68,7 @@ Las fases se describen en [plan-lanzamiento.md](plan-lanzamiento.md).
 |---|---|---|---|---|
 | T-07 | Decidir la cuenta que ejecuta el flujo `LaserPDF` y la carpeta de OneDrive donde se guardan los PDF (propuesta: `Presupuestos Laser` en el OneDrive de workshop) | Negocio | — | ⬜ |
 | T-50 | Montar el flujo `LaserPDF` siguiendo [pdf/flujo-LaserPDF.md](../pdf/flujo-LaserPDF.md) | Desarrollo | T-07 | ⬜ |
-| T-51 | HTML del PDF en `scrPresupuesto` (`nfTextosPDF`, `nfCssPDF`, `nfLogoPDF`) | Desarrollo | T-04, T-05, T-40 | ⬜ |
+| T-51 | HTML del PDF en `scrPresupuesto` (`nfTextosPDF`, `nfCssPDF`, `nfLogoPDF`) | Desarrollo | T-04, T-40 | ⬜ |
 
 ## Fase 5 · Piloto y puesta en marcha
 
@@ -79,7 +76,7 @@ Las fases se describen en [plan-lanzamiento.md](plan-lanzamiento.md).
 |---|---|---|---|---|
 | T-60 | Piloto: una semana registrando los cortes reales en la app nueva, contra las listas reales, y revisión diaria de ENTRADAS ALMACEN y `horas` | Operario, Desarrollo | T-13, T-30, V-F1 | ⬜ |
 | T-61 | Formación del operario y de administración (guía de una página) | Desarrollo | T-60 | ⬜ |
-| T-62 | Retirar la app vieja | Negocio | T-06, T-60 | ⬜ |
+| T-62 | Dar de baja la app vieja cuando el operario empiece con la nueva en la prueba final (D-27) | Negocio | T-60 | ⬜ |
 
 ## Verificación
 
