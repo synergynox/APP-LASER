@@ -121,14 +121,13 @@ Del manual de marca *LCM Brand Identity*, junio de 2026.
 - **App:** titulares en `Font.'Segoe UI'` negrita y mayúsculas; texto en `Font.'Segoe UI'`.
 - **PDF:** `font-family: 'Arial Narrow', Arial, sans-serif` en mayúsculas y negrita para los títulos (lo más parecido a Big Shoulders); Arial para el texto.
 
-**Logos** (recortados del manual de marca; pedir los originales, T-05):
+**Logos:**
 
 | Archivo | Fondo | Uso |
 |---|---|---|
-| [logo-lcm-claro.png](../archivos/imagenes/logo-lcm-claro.png) | Blanco | **PDF** (base64 en `nfLogoPDF`) |
-| [logo-lcm-oscuro.png](../archivos/imagenes/logo-lcm-oscuro.png) | Navy | Cabecera de la app (icono + texto) |
-| [logo-lcm-texto-oscuro.png](../archivos/imagenes/logo-lcm-texto-oscuro.png) | Navy | Pantalla de inicio o sin permiso |
-| [icono-lcm.png](../archivos/imagenes/icono-lcm.png) | Navy | Icono de la app |
+| [logo-lcm.png](../archivos/imagenes/logo-lcm.png) | **Transparente** (original, 2794 × 1832) | **PDF** (base64 en `nfLogoPDF`, reducido a unos 600 px de ancho) y cabecera de la app (D-26) |
+| [logo-lcm-oscuro.png](../archivos/imagenes/logo-lcm-oscuro.png) | Navy (recortado del manual) | Alternativa para la cabecera: icono + texto |
+| [icono-lcm.png](../archivos/imagenes/icono-lcm.png) | Navy (recortado del manual; pedir el original, T-05) | Icono de la app |
 | [monograma-lcm.png](../archivos/imagenes/monograma-lcm.png) | Navy redondeado sobre blanco | Alternativa para el icono (LCM) |
 
 ## Datos de la empresa en el PDF

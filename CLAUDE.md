@@ -19,7 +19,7 @@
 - `TABLA PRECIOS CORTE LASER` (solo lectura: tarifas €/mm).
 - `ENTRADAS ALMACEN` y `horas` (escritura de filas nuevas; las comparten App Taller y App Control Stock).
 - `ARTICULOS ALMACEN`, `MATERIALES`, `PROYECTOS`, `PROVEEDORES` y `PRECIOS HORAS` (solo lectura).
-- Lista nueva: `LASER PERMISOS`.
+- `ENCARGADOS TALLER` (solo lectura; la de App Taller): permisos de edición (D-22).
 
 **Repos hermanos** (en `C:\Users\arman\proyectos\`): `APP CONTROL STOCK` (salidas de stock, operarios, kg ↔ medida), `prueba-presupuesto` (presupuestos y PDF con OneDrive) y `APP TALLER`. Reutiliza sus patrones antes de inventar uno nuevo.
 
@@ -46,7 +46,7 @@
 - En Power Automate, los nombres internos que empiezan por `_` llevan delante `OData_`.
 - **ENTRADAS ALMACEN y horas las comparten otras apps.** No cambies ni borres columnas: solo se añaden filas. En TABLA LASER y PRESUPUESTOS TABLA LASER solo se **añaden** columnas: los 606 trabajos antiguos se mantienen.
 - **No copies datos de `PRECIOS HORAS`** (DNI, salarios, teléfonos, coste por hora) a la documentación ni a código de ejemplo. De esa lista solo se usan `NOMBRE`, `PARTES TRABAJO` y `BAJA`.
-- Los correos de `LASER PERMISOS` no se suben al repositorio.
+- Los correos de `ENCARGADOS TALLER` no se suben al repositorio.
 - Los CSV de `archivos/` son exportaciones locales y **no se suben**. Sí se suben las imágenes de marca de `archivos/imagenes/`.
 - Los CSV exportados usan formato **es-ES** (`52.300,00 €`, `40,00%`).
 - Documentación, comentarios y nombres de negocio **en español**.
@@ -89,4 +89,5 @@
 - **Destino:** INTERNO → Job abierto elegido. ASTILLEROS y EXTERNO → Job `LASER`. Las horas, siempre a `LASER`.
 - El corte entra en ENTRADAS ALMACEN **sin margen**: la tarifa ya incluye el beneficio.
 - **Horas:** un operario por trabajo (por defecto ANGEL M), tipo de hora `n` editable.
-- **Permisos:** quien está en `LASER PERMISOS` con nivel EDITAR registra y presupuesta; con nivel VER solo consulta.
+- **Permisos:** quien está en `ENCARGADOS TALLER` registra, corrige y presupuesta; el resto solo consulta e imprime (D-22).
+- Artículo **sin `UltimoPrecio`**: la app pide el €/kg a mano, con aviso (D-25).

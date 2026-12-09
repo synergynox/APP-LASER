@@ -4,7 +4,7 @@ Código de la app de lienzo **App Laser**. Formato tableta (pantalla ancha), par
 
 | Fichero | Qué es | Fase | Tarea |
 |---|---|---|---|
-| `App.Formulas.fx` / `App.Formulas.es.fx` | Fórmulas con nombre: colores LCM, permisos (`nfPuedeEditar`, `nfPuedeVer`), constantes (proveedores, Job y artículo LASER, mínimo, descuento, recargo, márgenes), `nfMaterialesLaser` y, en la fase 4, `nfTextosPDF`, `nfCssPDF` y `nfLogoPDF`. La versión `.es` la genera `Generar-Formulas.ps1` | 1 | T-20 |
+| `App.Formulas.fx` / `App.Formulas.es.fx` | Fórmulas con nombre: colores LCM, permisos (`nfPuedeEditar`, con `ENCARGADOS TALLER`, D-22), constantes (proveedores, Job y artículo LASER, mínimo, descuento, recargo, márgenes), `nfMaterialesLaser` y, en la fase 4, `nfTextosPDF`, `nfCssPDF` y `nfLogoPDF`. La versión `.es` la genera `Generar-Formulas.ps1` | 1 | T-20 |
 | `scrTrabajos.pa.yaml` | Inicio (CU-3): cabecera LCM, filtros y lista de trabajos | 1 | T-21 |
 | `scrTrabajo.pa.yaml` | Trabajo (CU-1, CU-2, CU-4): formulario, precio en vivo, guardar con sus movimientos, corregir, borrar y adjuntos | 1 y 2 | T-22, T-23, T-30 |
 | `scrPresupuestos.pa.yaml` | Lista de presupuestos | 3 | T-40 |
@@ -13,9 +13,9 @@ Código de la app de lienzo **App Laser**. Formato tableta (pantalla ancha), par
 ## Montaje en Power Apps Studio
 
 1. **App nueva:** Crear > Aplicación de lienzo en blanco, formato **Tableta**. Nombre: `App Laser`. Icono: [icono-lcm.png](../archivos/imagenes/icono-lcm.png).
-2. **Datos:** SharePoint > sitio CONTROLTRABAJOSTALLER > `TABLA LASER`, `PRESUPUESTOS TABLA LASER`, `TABLA PRECIOS CORTE LASER`, `ENTRADAS ALMACEN`, `horas`, `ARTICULOS ALMACEN`, `MATERIALES`, `PROYECTOS`, `PROVEEDORES`, `PRECIOS HORAS` y `LASER PERMISOS`. Durante las fases 1 a 4, las copias `… PRUEBA` en lugar de las reales.
+2. **Datos:** SharePoint > sitio CONTROLTRABAJOSTALLER > `TABLA LASER`, `PRESUPUESTOS TABLA LASER`, `TABLA PRECIOS CORTE LASER`, `ENTRADAS ALMACEN`, `horas`, `ARTICULOS ALMACEN`, `MATERIALES`, `PROYECTOS`, `PROVEEDORES`, `PRECIOS HORAS` y `ENCARGADOS TALLER`. Durante las fases 1 a 4, las copias `… PRUEBA` en lugar de las reales.
    **Flujos** (fase 4): panel Power Automate > Agregar flujo > `LaserPDF` ([pdf/flujo-LaserPDF.md](../pdf/flujo-LaserPDF.md)).
-3. **Medios:** sube [logo-lcm-oscuro.png](../archivos/imagenes/logo-lcm-oscuro.png) para la cabecera.
+3. **Medios:** sube [logo-lcm.png](../archivos/imagenes/logo-lcm.png) (fondo transparente) para la cabecera.
 4. **Configuración > General > Límite de filas de datos:** `2000`.
 5. **Fórmulas:** App > propiedad **Formulas**: pega `App.Formulas.es.fx` (Studio en español) o `App.Formulas.fx` (en inglés).
 6. **Pantallas:** copia cada `.pa.yaml` y pégalo en la vista de árbol (clic derecho > **Pegar**). Pega todas antes de revisar errores, porque se llaman entre sí.

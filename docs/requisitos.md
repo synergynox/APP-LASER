@@ -19,11 +19,10 @@ Hoy los cortes se registran con una app antigua que hay que **rehacer**. La nuev
 
 | Usuario | Qué hace |
 |---|---|
-| **Operario de la láser** | Registra los cortes, adjunta el PDF de la máquina, hace presupuestos. Nivel EDITAR |
-| **Administración** | Consulta, corrige y factura (la facturación sigue fuera de la app). Nivel EDITAR |
-| **Consulta** | Ve trabajos y presupuestos e imprime PDF. Nivel VER |
+| **Encargados** (operario de la láser, administración) | Registran y corrigen cortes, adjuntan el PDF de la máquina y hacen presupuestos. La facturación sigue fuera de la app |
+| **Resto de usuarios** | Ven trabajos y presupuestos, abren adjuntos e imprimen PDF |
 
-Los niveles están en la lista `LASER PERMISOS`. Quien no está en la lista no puede usar la app.
+Los encargados son los de la lista `ENCARGADOS TALLER`, la misma de App Taller (D-22).
 
 ## 3. Alcance
 
@@ -31,7 +30,7 @@ Los niveles están en la lista `LASER PERMISOS`. Quien no está en la lista no p
 - App canvas para registrar trabajos, adjuntar el PDF de la máquina y hacer presupuestos.
 - Escritura en `TABLA LASER`, `PRESUPUESTOS TABLA LASER`, `ENTRADAS ALMACEN` y `horas`.
 - Flujo `LaserPDF` para el PDF del presupuesto (HTML → PDF con OneDrive, estándar).
-- Lista `LASER PERMISOS` y columnas nuevas en las dos listas láser.
+- Columnas nuevas en las dos listas láser.
 
 **Fuera (por ahora):**
 - Facturación: `FACTURADO` y `FACTURA` los sigue llevando administración.
@@ -51,7 +50,7 @@ Los niveles están en la lista `LASER PERMISOS`. Quien no está en la lista no p
 - Material Synergy (SI/NO). Si es SI: artículo de chaperos, largo, ancho y unidades. La app propone el peso.
 - Margen del material (solo INTERNO y EXTERNO).
 - Longitud de corte (mm), del programa de la máquina.
-- Operario (por defecto ANGEL M), tiempo (horas, admite decimales: 1,5 = 1 h 30 min), tipo de hora (por defecto `n`) y fecha.
+- Operario (por defecto ANGEL M, D-23), tiempo (horas, admite decimales: 1,5 = 1 h 30 min), tipo de hora (por defecto `n`) y fecha.
 - Extras: importe total de trabajos excepcionales (pintado…).
 - PDF de la máquina (uno o varios adjuntos).
 
@@ -71,9 +70,9 @@ Los niveles están en la lista `LASER PERMISOS`. Quien no está en la lista no p
   5. `ImporteCorte = paso 3 + recargo`.
 - **RN-3. Importe del material** (solo si Material Synergy = SI):
   - `Peso = Largo × Ancho × Grosor × PesoEspecífico / 1.000.000 × Unidades` (mm y g/cm³ → kg). La app lo propone y el operario puede corregirlo (T-08).
-  - `ImporteMaterial = Peso × UltimoPrecio × (1 + Margen)`. `UltimoPrecio` es el último precio de compra del artículo en `ARTICULOS ALMACEN` (D-9).
+  - `ImporteMaterial = Peso × UltimoPrecio × (1 + Margen)`. `UltimoPrecio` es el último precio de compra del artículo en `ARTICULOS ALMACEN` (D-9). Si está vacío, el operario escribe el €/kg; la app avisa y no deja guardar sin él (D-25).
   - Margen: ASTILLEROS 10 % fijo; INTERNO y EXTERNO 40 % por defecto, editable de 0 % a 50 %.
-- **RN-4. Artículo.** El material sale de un artículo de **chaperos** (`Campo1` = `chaperos`). La app filtra por el material de stock equivalente y por grosor (`Medida1`); si hay más de uno, el operario elige (se ve stock y último precio); si hay uno, se elige solo; si no hay ninguno, avisa y no deja guardar con Material Synergy = SI (D-8).
+- **RN-4. Artículo.** El material sale de un artículo de **chaperos** (`Campo1` = `chaperos`). La app filtra por el material de stock equivalente y por grosor (`Medida1`); si hay más de uno, el operario elige (se ve stock y último precio); si hay uno, se elige solo; si no hay ninguno, avisa y no deja guardar con Material Synergy = SI (D-8). Las equivalencias entre el material de la láser y el de stock están validadas (D-24); BRONCE no tiene chapa en stock.
 - **RN-5. Extras.** Importe total; solo suma al trabajo. No crea movimientos (D-10).
 - **RN-6. Total.** `Total = ImporteCorte + ImporteMaterial + Extras`, sin IVA. Lo calcula la columna `Campo11` de SharePoint.
 - **RN-7. Destino de los movimientos** (D-11):
@@ -81,13 +80,13 @@ Los niveles están en la lista `LASER PERMISOS`. Quien no está en la lista no p
   - ASTILLEROS y EXTERNO: corte y material al Job `LASER`.
   - Horas: **siempre** al Job `LASER`.
 - **RN-8. Corte en ENTRADAS ALMACEN.** Una fila de compra directa: artículo `LASER`, proveedor `LASER`, `ALBARAN` = ID del trabajo, entrada = salida = 1, `PRECIO` = ImporteCorte, margen 0. No altera el stock.
-- **RN-9. Material en ENTRADAS ALMACEN.** Una fila de salida: artículo elegido, proveedor `STOCK synergy`, `ALBARAN` = ID del trabajo, `CANTIDADSALIDA` = Peso (kg), `PRECIO` = UltimoPrecio, `Campo1` = Margen, `TRABAJADOR` = operario.
+- **RN-9. Material en ENTRADAS ALMACEN.** Una fila de salida: artículo elegido, proveedor `STOCK synergy`, `ALBARAN` = ID del trabajo, `CANTIDADSALIDA` = Peso (kg), `PRECIO` = €/kg aplicado (UltimoPrecio o el escrito a mano), `Campo1` = Margen, `TRABAJADOR` = operario.
 - **RN-10. Horas.** Una fila: fecha, operario, `HORAS` = Tiempo, tipo de hora (por defecto `n`), Job `LASER`, descripción = ID del trabajo. Un solo operario por trabajo. El operario se elige entre los activos (`PARTES TRABAJO` y sin `BAJA`), por defecto ANGEL M (D-12).
 - **RN-11. Edición.** Un trabajo guardado se puede corregir mientras no esté `FACTURADO`. Al guardar, la app actualiza sus filas enlazadas (corte, material y horas) en lugar de crear otras. Si se pasa Material Synergy de SI a NO, borra la salida de material; de NO a SI, la crea (D-13).
-- **RN-12. Borrar.** Solo nivel EDITAR y sin `FACTURADO`. Borra el trabajo y sus filas enlazadas, tras confirmar.
+- **RN-12. Borrar.** Solo encargados y sin `FACTURADO`. Borra el trabajo y sus filas enlazadas, tras confirmar.
 - **RN-13. Presupuesto.** Un corte por presupuesto, calculado con RN-1 a RN-6. Número = `ID` de la lista (continúa desde los existentes). Estados: PENDIENTE → ACEPTADO o CANCELADO (D-14).
 - **RN-14. Aceptar un presupuesto.** Abre un trabajo nuevo con sus datos copiados; al guardarlo, el presupuesto pasa a ACEPTADO y queda enlazado (`PRESUPUESTO` en el trabajo, `TrabajoCreado` en el presupuesto). Un presupuesto ACEPTADO o CANCELADO no se edita y no se puede aceptar dos veces.
-- **RN-15. Permisos.** Nivel EDITAR: todo. Nivel VER: consulta, descarga adjuntos e imprime PDF. Sin fila en `LASER PERMISOS`: sin acceso.
+- **RN-15. Permisos.** Usuarios de `ENCARGADOS TALLER`: todo. Resto: consulta, abre adjuntos e imprime PDF (D-22).
 
 ## 6. Casos de uso
 
@@ -119,5 +118,5 @@ Tarifas de `TABLA PRECIOS CORTE LASER` del 09/12/2026. Los casos CA-5 y CA-6 rep
 | **CA-10** Job | INTERNO | Solo se ofrecen Jobs `ABIERTO`; el corte y el material van a ese Job y las horas a LASER |
 | **CA-11** Edición | Cambiar en CA-7 el tiempo a 2 h | Corte 200,41 €; se actualizan las mismas filas de corte y horas, sin crear otras |
 | **CA-12** Margen | INTERNO con margen 60 % | No deja guardar (máximo 50 %) |
-| **CA-13** Permisos | Usuario con nivel VER | No ve los botones de guardar, borrar ni aceptar |
+| **CA-13** Permisos | Usuario que no está en `ENCARGADOS TALLER` | Ve trabajos y presupuestos; no ve los botones de guardar, borrar ni aceptar |
 | **CA-14** Presupuesto | Aceptar un presupuesto PENDIENTE y guardar el trabajo | Trabajo con `PRESUPUESTO` = nº; presupuesto ACEPTADO; no se puede aceptar otra vez |

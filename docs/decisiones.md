@@ -9,7 +9,7 @@ Decisiones tomadas en el diseño de la App Laser. Las preguntas abiertas están 
 | D-1 | 2026-12-09 | Se **rehace** la app láser y se siguen usando las listas existentes: `TABLA LASER` (606 trabajos), `PRESUPUESTOS TABLA LASER` y `TABLA PRECIOS CORTE LASER`. Solo se **añaden** columnas | Conserva el histórico y lo que ya leen otros (facturación) |
 | D-2 | 2026-12-09 | Repo propio (`APP LASER`) con el estilo de `prueba-presupuesto` y `APP CONTROL STOCK`: docs con IDs, YAML para pegar en Studio, `App.Formulas.fx` con versión `.es.fx` generada, scripts PnP que simulan sin `-Confirmar` | Mismo método que ya funciona en las otras apps |
 | D-3 | 2026-12-09 | Imagen corporativa de **Laser Cut Mallorca** (manual de marca de junio de 2026), no la turquesa de Synergy, en la app y en el PDF | La láser se vende con su propia marca |
-| D-4 | 2026-12-09 | Permisos con la lista nueva `LASER PERMISOS`: nivel **EDITAR** o **VER**. Sin fila, sin acceso | Lo pide negocio: unos editan y otros solo miran |
+| D-4 | 2026-12-09 | ~~Permisos con una lista nueva `LASER PERMISOS`~~. **Sustituida por D-22** | — |
 | D-5 | 2026-12-09 | La **longitud de corte** es la total del plano y no se multiplica por las unidades | Así calcula la app actual (comprobado con los trabajos 606, 612 y 618) |
 | D-6 | 2026-12-09 | Tarifa: `ACERO NAVAL` usa su fila y el resto de materiales `OTROS`. Grosor sin fila: el **superior más cercano**, con aviso; más de 25 mm, sin tarifa | La tabla solo tiene esos dos materiales; así lo hace la app actual |
 | D-7 | 2026-12-09 | Orden del precio del corte: −20 % sobre todo el corte si pasa de 15.000 mm → mínimo 80 € → +10 € por cada **media hora empezada** por encima de 1 h | Decidido por negocio |
@@ -27,6 +27,11 @@ Decisiones tomadas en el diseño de la App Laser. Las preguntas abiertas están 
 | D-19 | 2026-12-09 | La app no recalcula ni corrige los trabajos y presupuestos antiguos. El total ×10 de los PDF viejos queda documentado como error de la app anterior | El total de SharePoint (`Campo11`) es correcto; solo fallaba el PDF |
 | D-20 | 2026-12-09 | Los importes se guardan redondeados a 2 decimales y los kg a 3 | La app vieja guardaba 5 decimales (`180,40946`); el movimiento y el PDF tienen que cuadrar al céntimo |
 | D-21 | 2026-12-09 | Los trabajos de la app vieja (sin `IdCorteEA`) se consultan pero no se editan desde la app nueva | No se sabe con seguridad qué filas de ENTRADAS ALMACEN y `horas` les corresponden; editarlos crearía duplicados |
+| D-22 | 2026-12-09 | Permisos con la lista existente **`ENCARGADOS TALLER`** (la de App Taller): quien está en ella registra, corrige y presupuesta; **el resto de usuarios solo consulta** e imprime. No se crea lista de permisos propia | Decidido por negocio; los mismos encargados que en App Taller |
+| D-23 | 2026-12-09 | El operario por defecto es **`ANGEL M`** (`NOMBRE` de PRECIOS HORAS) | Confirmado por negocio |
+| D-24 | 2026-12-09 | Se validan las equivalencias de material de [modelo-datos.md](modelo-datos.md#equivalencias-de-material-nfmaterialeslaser): `ALUMINIO 6083` es aluminio 6082 y BRONCE no tiene chapa en chaperos (solo con Material Synergy = NO) | Validado por negocio |
+| D-25 | 2026-12-09 | Si el artículo no tiene `UltimoPrecio`, la app pide el €/kg a mano, con aviso, y no deja guardar sin él | Validado por negocio; 63 de los 149 chaperos no tienen precio |
+| D-26 | 2026-12-09 | Logo principal: el PNG original con fondo transparente que aportó negocio (`logo-lcm.png`). Vale para el PDF (fondo blanco) y para la cabecera de la app (navy). Sustituye a los logos de texto recortados del manual | Logo original en alta resolución; falta el icono (T-05) |
 
 ## Puntos abiertos
 

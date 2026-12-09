@@ -4,7 +4,7 @@ Plan por fases para sustituir la app láser. Cada fase termina con sus pruebas d
 
 | Fase | Entrega | Tamaño | ¿Toca datos reales? |
 |---|---|---|---|
-| 0 · Preparación | Copias de prueba, columnas nuevas, `LASER PERMISOS`, Patch a `horas` probado | S | Solo al final (columnas, T-13) |
+| 0 · Preparación | Copias de prueba, columnas nuevas, Patch a `horas` probado | S | Solo al final (columnas, T-13) |
 | 1 · Trabajos de corte | Registrar, calcular, guardar con sus movimientos, corregir y borrar | L | No (copias de prueba) |
 | 2 · Adjuntos | PDF de la máquina en el trabajo | S | No |
 | 3 · Presupuestos | Presupuestos, aceptar → trabajo, cancelar | M | No |
@@ -24,7 +24,6 @@ flowchart LR
 ## Fase 0 · Preparación
 
 - Copias de prueba con los mismos nombres internos (T-10): trabajos y presupuestos con las columnas nuevas; `ENTRADAS ALMACEN PRUEBA` y `horas PRUEBA` vacías, con las columnas que escribe la app y lookups a las listas reales (PROYECTOS, PROVEEDORES, ARTICULOS ALMACEN, PRECIOS HORAS).
-- `LASER PERMISOS` (T-11).
 - Prueba del Patch a `horas` (T-12): es lo único que ninguna app escribe todavía.
 - **Salida:** V-F0 en verde; después, columnas en las listas reales (T-13). Añadir columnas no afecta a la app vieja.
 
@@ -62,6 +61,6 @@ flowchart LR
 | El Patch a `horas` no funciona con los lookups | No se registran las horas | Se prueba en la fase 0 (T-12) antes de construir nada |
 | Las dos apps escriben a la vez durante el piloto | Movimientos duplicados | Fecha de corte clara: desde el piloto, solo la app nueva (T-06) |
 | Un guardado se corta a medias | Trabajo sin alguno de sus movimientos | Guardado idempotente: volver a guardar completa lo que falta ([modelo-datos.md](modelo-datos.md#guardar-un-trabajo-scrtrabajo)) |
-| Artículos de chaperos mal clasificados o sin precio | No se encuentra el artículo o el material sale a 0 € | Aviso en la app y revisión de chaperos con administración (T-09) |
+| Artículos de chaperos mal clasificados o sin precio | No se encuentra el artículo o el material sale a 0 € | Aviso en la app; sin precio, el operario escribe el €/kg (D-25) |
 | Las tarifas cambian | Trabajos antiguos alterados | La tarifa aplicada se guarda en cada trabajo (RN-1) |
 | ENTRADAS ALMACEN y `horas` son compartidas | Romper App Taller o App Control Stock | Solo se crean, actualizan o borran filas propias, por ID; nunca columnas |

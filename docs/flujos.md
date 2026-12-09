@@ -35,7 +35,7 @@ flowchart TD
 6. **Guardar** escribe el trabajo y sus tres movimientos (ver [Guardar un trabajo](modelo-datos.md#guardar-un-trabajo-scrtrabajo)). Después se habilita el **adjunto** del PDF de la máquina (D-16), que se guarda al instante en el trabajo.
 
 **Avisos que dejan guardar:** grosor sin fila exacta, stock que quedará negativo, peso corregido a mano, corte < 80 € (se cobra el mínimo).
-**Errores que no dejan guardar:** sin tarifa (más de 25 mm), Material Synergy = SI sin artículo, margen fuera de 0–50 %, Job vacío en INTERNO, longitud o tiempo vacíos, sin permiso EDITAR.
+**Errores que no dejan guardar:** sin tarifa (más de 25 mm), Material Synergy = SI sin artículo, margen fuera de 0–50 %, Job vacío en INTERNO, longitud o tiempo vacíos, Material Synergy = SI sin €/kg (D-25), usuario que no es encargado.
 
 ## 2. Corregir o borrar un trabajo (CU-4)
 
@@ -79,9 +79,9 @@ flowchart LR
 
 | Pantalla | Contenido |
 |---|---|
-| `scrTrabajos` (inicio) | Cabecera LCM, filtros (fecha, tipo de cliente, cliente, Job, material, facturado), galería con ID, fecha, cliente, material y grosor, total y clip si tiene adjunto. Botones Nuevo trabajo y Presupuestos (solo EDITAR para Nuevo) |
+| `scrTrabajos` (inicio) | Cabecera LCM, filtros (fecha, tipo de cliente, cliente, Job, material, facturado), galería con ID, fecha, cliente, material y grosor, total y clip si tiene adjunto. Botones Nuevo trabajo (solo encargados) y Presupuestos |
 | `scrTrabajo` | Formulario en tres bloques (cliente y Job · material y corte · operario y extras), panel de precio y adjuntos |
 | `scrPresupuestos` | Galería con nº, fecha, cliente, material, total y estado; filtro por estado |
 | `scrPresupuesto` | Mismos bloques que el trabajo sin operario, idioma, botones Guardar, PDF, Aceptar y Cancelar |
 
-Al arrancar (`App.OnStart` o `OnVisible` de `scrTrabajos`): permisos, `colTarifas`, `colChaperos`, `colMateriales`, `colTrabajadores` (filtro D-12 de la app de stock), Job LASER y artículo LASER. Sin permiso, la app muestra un aviso y nada más.
+Al arrancar (`App.OnStart` o `OnVisible` de `scrTrabajos`): permisos, `colTarifas`, `colChaperos`, `colMateriales`, `colTrabajadores` (filtro D-12 de la app de stock), Job LASER y artículo LASER. Quien no está en `ENCARGADOS TALLER` entra en modo consulta: no ve Nuevo, Guardar, Borrar, Aceptar ni Cancelar (D-22).

@@ -1,7 +1,8 @@
 #Requires -Version 7.2
 <#
 .SYNOPSIS
-    Columnas nuevas de TABLA LASER y PRESUPUESTOS TABLA LASER, y lista nueva LASER PERMISOS (T-10, T-11, T-13).
+    Columnas nuevas de TABLA LASER y PRESUPUESTOS TABLA LASER (T-10, T-13). Los permisos usan
+    ENCARGADOS TALLER, que ya existe (D-22): este script no la toca.
 
 .DESCRIPTION
     Con -Destino Prueba (por defecto) crea copias de prueba vacías, con los MISMOS nombres internos
@@ -10,15 +11,13 @@
         (field_1 ... field_15, Campo1, Campo10, extras, Campo11 calculada...) más las nuevas.
       - ENTRADAS ALMACEN PRUEBA y horas PRUEBA: solo las columnas que escribe la app, con lookups
         a las listas reales (ARTICULOS ALMACEN, PROVEEDORES, PROYECTOS, PRECIOS HORAS).
-      - LASER PERMISOS PRUEBA.
     Con -Destino Real solo AÑADE las columnas nuevas a TABLA LASER y PRESUPUESTOS TABLA LASER
-    (no toca las existentes ni los datos) y crea LASER PERMISOS.
+    (no toca las existentes ni los datos).
 
     Columnas nuevas: docs/modelo-datos.md.
     Lo que ya existe no se toca, así que se puede volver a lanzar. Sin -Confirmar solo muestra lo
     que haría. Si SharePoint crea una columna con otro nombre interno, el script se detiene
-    (comprobar con 01-Esquema-Laser.ps1 -Destino Prueba, V-F0-01). Los correos de LASER PERMISOS
-    los añade negocio a mano y no van al repositorio.
+    (comprobar con 01-Esquema-Laser.ps1 -Destino Prueba, V-F0-01).
 
 .EXAMPLE
     ./02-Columnas-Laser.ps1                             # simulación sobre las copias de prueba
@@ -198,11 +197,6 @@ Add-Campo $lPr (Campo Boolean MinimoAplicado @{} '<Default>0</Default>') 'Mínim
 Add-Campo $lPr (Campo Currency RecargoHoras @{ LCID = '3082' }) 'Recargo horas'
 Add-Campo $lPr (Campo Number TrabajoCreado) 'Trabajo creado'
 Add-Campo $lPr (Campo URL EnlacePDF @{ Format = 'Hyperlink' }) 'Enlace PDF'
-
-# --- 5. LASER PERMISOS ---------------------------------------------------------------------------
-$lPe = New-Lista "LASER PERMISOS$sufijo" "LaserPermisos$sufijoUrl"
-if ($lPe) { Write-Host "    = Title (correo en minúsculas, una fila por cuenta)" -ForegroundColor DarkGray }
-Add-Campo $lPe (Campo Choice Nivel @{ Format = 'Dropdown'; FillInChoice = 'FALSE'; Required = 'TRUE' } (Opciones 'EDITAR', 'VER' 'VER')) 'Nivel'
 
 # --- Fin --------------------------------------------------------------------------------------------
 $param = if ($Destino -eq 'Real') { ' -Destino Real' } else { '' }

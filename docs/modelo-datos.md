@@ -17,7 +17,7 @@ Columnas nuevas, fórmulas del precio y qué lee y escribe cada pantalla. La est
 | Operario | `Operario` | Lookup → PRECIOS HORAS (`NOMBRE`) | Un operario por trabajo (D-12) |
 | Tipo hora | `TipoHora` | Text (20), default `n` | Se copia a `horas` |
 | Artículo material | `CodigoMaterial` | Lookup → ARTICULOS ALMACEN (`CODIGO`) | Artículo de chaperos que sale del stock |
-| Precio material | `PrecioMaterial` | Number (4 decimales) | €/kg aplicado (`UltimoPrecio` al guardar) |
+| Precio material | `PrecioMaterial` | Number (4 decimales) | €/kg aplicado (`UltimoPrecio` al guardar, o el escrito a mano si no hay, D-25) |
 | Margen material | `MargenMaterial` | Number | Fracción, 0 a 0,5 |
 | Corte bruto | `CorteBruto` | Currency | `LongitudCorte × Tarifa` |
 | Descuento corte | `DescuentoCorte` | Number | 0 o 0,2 |
@@ -42,14 +42,9 @@ Un trabajo **sin `IdCorteEA`** es de la app vieja: se consulta pero no se edita 
 
 El margen, el €/kg y el artículo usan las columnas existentes `MARGEN`, `PRECIOMATERIAL` e `IDMATERIAL`.
 
-## Lista nueva LASER PERMISOS
+## Permisos: ENCARGADOS TALLER
 
-| Visible | Interno | Tipo | Uso |
-|---|---|---|---|
-| Título | `Title` | Text | Correo de la cuenta, en minúsculas. Una fila por persona |
-| Nivel | `Nivel` | Choice `EDITAR`, `VER`, default `VER` | D-4 |
-
-La leen todos los usuarios de la app; la editan solo negocio. Los correos no se copian al repositorio (T-02).
+No hay lista de permisos propia (D-22). Se usa `ENCARGADOS TALLER`, la de App Taller: `Title` = correo del encargado, en minúsculas, una fila por encargado. Quien está en ella edita; el resto solo consulta. La app solo la lee; la mantiene negocio. Los correos no se copian al repositorio.
 
 ## Constantes y tablas de la app (`App.Formulas.fx`)
 
@@ -59,17 +54,16 @@ La leen todos los usuarios de la app; la editan solo negocio. Los correos no se 
 | `nfIdStockSynergy` | 626 | Proveedor `STOCK synergy` |
 | `nfJobLaser` | `"LASER"` | Job de ASTILLEROS, EXTERNO y todas las horas. Su ID (7610) se lee al arrancar |
 | `nfCodigoCorte` | `"LASER"` | Artículo «MAQUINA LASER» de la fila del corte |
-| `nfOperarioDefecto` | `"ANGEL M"` | Operario por defecto (T-01) |
+| `nfOperarioDefecto` | `"ANGEL M"` | Operario por defecto (D-23) |
 | `nfMinimoCorte` | 80 | € |
 | `nfUmbralDescuento`, `nfDescuentoLargo` | 15000, 0.2 | mm y fracción |
 | `nfRecargoMediaHora` | 10 | € por media hora empezada por encima de 1 h |
 | `nfMargenAstilleros`, `nfMargenDefecto`, `nfMargenMaximo` | 0.1, 0.4, 0.5 | |
-| `nfPuedeEditar` | `LookUp('LASER PERMISOS', Title = Lower(User().Email)).Nivel.Value = "EDITAR"` | D-4 |
-| `nfPuedeVer` | `!IsBlank(LookUp('LASER PERMISOS', Title = Lower(User().Email)))` | |
+| `nfPuedeEditar` | `!IsBlank(LookUp('ENCARGADOS TALLER', Title = Lower(User().Email)))` | D-22. Mismo patrón que `nfEsEncargado` de App Taller |
 
 ### Equivalencias de material (`nfMaterialesLaser`)
 
-Relacionan el material de TABLA LASER (`field_4`) con la fila de tarifa y con el material de stock (`MATERIALES.Title`). `Preferir` ordena primero los artículos cuyo `CONCEPTO` contiene ese texto. Pendiente de confirmar por negocio (T-03).
+Relacionan el material de TABLA LASER (`field_4`) con la fila de tarifa y con el material de stock (`MATERIALES.Title`). `Preferir` ordena primero los artículos cuyo `CONCEPTO` contiene ese texto. Validadas por negocio (D-24).
 
 | Material láser | Tarifa | Material de stock | Preferir |
 |---|---|---|---|
@@ -111,7 +105,7 @@ ImporteCorte   = Round(Max(CorteNeto, 80) + RecargoHoras, 2)     → Campo10
 
 ```text
 PesoPropuesto   = Round(Largo × Ancho × e × PesoEspecifico / 1000000 × Unidades, 3)   → field_13 (editable, T-08)
-PrecioMaterial  = articulo.UltimoPrecio                                                (T-09 si está vacío)
+PrecioMaterial  = Coalesce(articulo.UltimoPrecio, €/kg escrito por el operario)        (D-25: sin precio, no guarda)
 ImporteMaterial = Round(Peso × PrecioMaterial × (1 + Margen), 2)                       → Campo1
 ```
 
@@ -158,7 +152,7 @@ Los Patch de ENTRADAS ALMACEN copian los de `APP CONTROL STOCK/app/scrEntrada.pa
 
 ### Borrar un trabajo (RN-12)
 
-`Remove` de las filas `IdCorteEA`, material e `IdHoras`, y después del trabajo. Solo nivel EDITAR, sin `FACTURADO` y tras confirmar.
+`Remove` de las filas `IdCorteEA`, material e `IdHoras`, y después del trabajo. Solo encargados, sin `FACTURADO` y tras confirmar.
 
 ## Rendimiento y delegación
 

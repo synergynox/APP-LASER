@@ -10,7 +10,7 @@ Las columnas nuevas se describen en [modelo-datos.md](modelo-datos.md).
 - [ENTRADAS ALMACEN](#entradas-almacen)
 - [horas](#horas)
 - [ARTICULOS ALMACEN y MATERIALES](#articulos-almacen-y-materiales)
-- [PROYECTOS, PROVEEDORES y PRECIOS HORAS](#proyectos-proveedores-y-precios-horas)
+- [PROYECTOS, PROVEEDORES, PRECIOS HORAS y ENCARGADOS TALLER](#proyectos-proveedores-precios-horas-y-encargados-taller)
 
 ---
 
@@ -139,16 +139,17 @@ Solo lectura. LUGAR es `Campo1` y GRUPO es `LUGAR` (cruzados).
 | Stock actual | `StockActual` | Se muestra (puede ser negativo) |
 | Último precio | `UltimoPrecio` | €/kg del material (D-9) |
 
-**Chaperos (09/12/2026): 149 artículos.** Por material: Alu 39 · Hierro 35 · Inox 34 · Naval "A" 21 · Latón 9 · Duplex 4 · Cobre 2 · Plomo 1 · Titanio 1 · sin material 3. **No hay bronce.** 63 no tienen `UltimoPrecio` (T-09). 84 en `kg`, 62 en `kgs`, 3 en `pcs`/`unidad`.
+**Chaperos (09/12/2026): 149 artículos.** Por material: Alu 39 · Hierro 35 · Inox 34 · Naval "A" 21 · Latón 9 · Duplex 4 · Cobre 2 · Plomo 1 · Titanio 1 · sin material 3. **No hay bronce.** 63 no tienen `UltimoPrecio` (la app pide el €/kg, D-25). 84 en `kg`, 62 en `kgs`, 3 en `pcs`/`unidad`.
 
 **MATERIALES:** `Title` y `PesoEspecifico` (g/cm³). Inox 8 · Alu 2,7 · Hierro 7,874 · Naval "A" 7,85 · Latón 8,46 · Duplex 7,8 · Bronce B12 8,8…
 
 ---
 
-## PROYECTOS, PROVEEDORES y PRECIOS HORAS
+## PROYECTOS, PROVEEDORES, PRECIOS HORAS y ENCARGADOS TALLER
 
 Solo lectura.
 
 - **PROYECTOS:** `Job_x0020_` (Text 7, único), `QW` (cliente o barco), `Descripci_x00f3_n`, `ESTADO0` (`ABIERTO`…). El Job **`LASER`** existe (ID 7610).
 - **PROVEEDORES:** `NOMBRE_x0020_O_x0020_RAZ_x00d3_N`. **`LASER`** es el ID 836; `STOCK synergy`, el 626.
 - **PRECIOS HORAS:** solo `NOMBRE`, `PARTES_x0020_TRABAJO` y `BAJA` (filtro de operarios activos). No se copian otros datos.
+- **ENCARGADOS TALLER** (de App Taller): `Title` = correo del encargado, en minúsculas. Quien está en ella edita en la App Laser (D-22). Los correos no se copian al repositorio.

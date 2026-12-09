@@ -5,13 +5,13 @@
 
 .DESCRIPTION
     - Esquema (visible, interno, tipo, obligatorio, default, lookup, opciones) de TABLA LASER,
-      PRESUPUESTOS TABLA LASER, TABLA PRECIOS CORTE LASER y LASER PERMISOS. Con -Destino Prueba,
+      PRESUPUESTOS TABLA LASER y TABLA PRECIOS CORTE LASER. Con -Destino Prueba,
       de sus copias ... PRUEBA y de ENTRADAS ALMACEN PRUEBA y horas PRUEBA.
     - Tarifas (material, espesor, €/mm).
     - Comprueba que existen el Job LASER, el proveedor LASER, el artículo LASER y STOCK synergy.
     - Resumen de los artículos de chaperos por material y grosor, y cuántos no tienen UltimoPrecio.
 
-    No lee datos de PRECIOS HORAS ni correos de LASER PERMISOS (solo su número de filas).
+    No lee datos de PRECIOS HORAS ni correos de ENCARGADOS TALLER (solo su número de filas).
     Deja los esquemas en archivos/ (no se suben al repositorio).
 
 .EXAMPLE
@@ -27,7 +27,7 @@ $Salida = Join-Path $PSScriptRoot '..\archivos'
 New-Item -ItemType Directory -Force $Salida | Out-Null
 
 $sufijo = if ($Destino -eq 'Prueba') { ' PRUEBA' } else { '' }
-$listas = @("TABLA LASER$sufijo", "PRESUPUESTOS TABLA LASER$sufijo", 'TABLA PRECIOS CORTE LASER', "LASER PERMISOS$sufijo")
+$listas = @("TABLA LASER$sufijo", "PRESUPUESTOS TABLA LASER$sufijo", 'TABLA PRECIOS CORTE LASER')
 if ($Destino -eq 'Prueba') { $listas += 'ENTRADAS ALMACEN PRUEBA', 'horas PRUEBA' }
 
 function Get-Esquema([string]$Lista) {
@@ -74,6 +74,7 @@ $prov = Get-PnPListItem -List 'PROVEEDORES' -PageSize 1000 | Where-Object { $_['
 $prov | ForEach-Object { "Proveedor '$($_['NOMBRE_x0020_O_x0020_RAZ_x00d3_N'])': ID $($_.Id)" }
 $art = Get-PnPListItem -List 'ARTICULOS ALMACEN' -Query "<View><Query><Where><Eq><FieldRef Name='CODIGO'/><Value Type='Text'>LASER</Value></Eq></Where></Query></View>"
 "Artículo LASER: " + $(if ($art) { "ID $($art.Id), '$($art['CONCEPTO'])'" } else { 'NO EXISTE' })
+"ENCARGADOS TALLER: " + (Get-PnPList -Identity 'ENCARGADOS TALLER').ItemCount + " filas (no se muestran los correos)"
 
 # --- Chaperos
 Write-Host "`n== Chaperos por material" -ForegroundColor Cyan

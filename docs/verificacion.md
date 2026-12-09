@@ -12,7 +12,7 @@ Catálogo de pruebas de la App Laser. Si cambia una regla, actualiza sus pruebas
 | V-F0-02 | `02-Columnas-Laser.ps1` sin `-Confirmar` | S | Solo muestra lo que haría; no cambia nada |
 | V-F0-03 | `02-Columnas-Laser.ps1` dos veces seguidas | S | La segunda no crea nada (lo que existe no se toca) |
 | V-F0-04 | Patch a `horas PRUEBA` desde una pantalla de prueba | M | Fila con fecha, horas, tipo, `NOMBRE` y `DOSSIER` correctos (T-12) |
-| V-F0-05 | `LASER PERMISOS` con un usuario EDITAR y otro VER | M | `nfPuedeEditar` y `nfPuedeVer` dan lo esperado |
+| V-F0-05 | Un encargado (en `ENCARGADOS TALLER`) y un usuario que no lo es | M | `nfPuedeEditar` da verdadero y falso |
 
 ## Cálculo (V-CAL)
 
@@ -34,6 +34,7 @@ Catálogo de pruebas de la App Laser. Si cambia una regla, actualiza sus pruebas
 | V-CAL-14 | Material + grosor con varios artículos (INOX 2 mm) | M | Galería para elegir; con INOX PULIDO salen primero los «PULIDA» |
 | V-CAL-15 | Material + grosor con un solo artículo | M | Se elige solo |
 | V-CAL-16 | BRONCE con Material Synergy = SI | M | Aviso «no hay chapa en stock» y no deja guardar con SI |
+| V-CAL-17 | Artículo sin `UltimoPrecio` | M | Pide el €/kg con aviso; sin él no deja guardar; con él, el importe y la salida usan ese precio (D-25) |
 
 ## Movimientos (V-MOV)
 
@@ -61,8 +62,8 @@ Catálogo de pruebas de la App Laser. Si cambia una regla, actualiza sus pruebas
 
 | ID | Prueba | Tipo | Resultado esperado |
 |---|---|---|---|
-| V-PER-01 | CA-13: usuario VER | M | Ve todo; no ve Guardar, Borrar, Nuevo ni Aceptar |
-| V-PER-02 | Usuario sin fila | M | Pantalla de sin acceso |
+| V-PER-01 | CA-13: usuario que no es encargado | M | Ve todo; no ve Guardar, Borrar, Nuevo, Aceptar ni Cancelar |
+| V-PER-02 | Encargado | M | Ve y usa todos los botones |
 
 ## Adjuntos (V-ADJ)
 
@@ -70,7 +71,7 @@ Catálogo de pruebas de la App Laser. Si cambia una regla, actualiza sus pruebas
 |---|---|---|---|
 | V-ADJ-01 | Adjuntar un PDF de la máquina | M | Queda en el trabajo; la lista muestra el clip |
 | V-ADJ-02 | Adjuntar dos PDF y quitar uno | M | Queda uno |
-| V-ADJ-03 | Usuario VER | M | Puede abrir el adjunto, no añadir ni quitar |
+| V-ADJ-03 | Usuario que no es encargado | M | Puede abrir el adjunto, no añadir ni quitar |
 
 ## Presupuestos (V-PRE)
 
@@ -95,8 +96,8 @@ Catálogo de pruebas de la App Laser. Si cambia una regla, actualiza sus pruebas
 
 ## Prueba de humo (antes del piloto)
 
-1. Usuario EDITAR abre la app: carga la lista sin errores.
+1. Un encargado abre la app: carga la lista sin errores.
 2. Registra CA-5 en las listas de prueba y comprueba sus tres movimientos.
 3. Adjunta un PDF.
 4. Hace un presupuesto, imprime el PDF en ES y en EN y lo acepta.
-5. Un usuario VER abre lo mismo y no puede cambiar nada.
+5. Un usuario que no es encargado abre lo mismo y no puede cambiar nada.
