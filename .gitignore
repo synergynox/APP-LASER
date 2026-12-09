@@ -1,0 +1,6 @@
+# Exportaciones locales de SharePoint; solo sirven para documentar. Las imágenes de marca sí se suben.
+archivos/*
+!archivos/imagenes/
+.claude/
+.env
+scripts/config.local*
